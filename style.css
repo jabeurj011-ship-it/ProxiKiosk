@@ -1,0 +1,63 @@
+/* style.css - تخصيصات خفيفة فوق Tailwind CSS + DaisyUI لتطبيق ProxiKiosk v3 */
+.view-section {
+    display: none;
+}
+
+.view-section.active {
+    display: block;
+    animation: fadeSlideIn 0.22s ease-out;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav-item.active {
+    color: #0f766e !important;
+    background-color: #f0fdfa;
+    border-top: 3px solid #0f766e;
+}
+
+.sub-tab.tab-active {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.camera-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #0d9488;
+    border-radius: 1rem;
+    height: 180px;
+    background-color: #f0fdfa;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+    transition: background-color 0.15s ease;
+}
+
+.camera-box:hover {
+    background-color: #ccfbf1;
+}
+
+.map-container {
+    width: 100%;
+    height: calc(100vh - 255px);
+    min-height: 360px;
+    border-radius: 1rem;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hidden {
+    display: none !important;
+}
