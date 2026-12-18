@@ -10,6 +10,17 @@ export const APP_CONFIG = {
     USE_LOCAL_MOCK: true
 };
 
+// أصناف البضائع في السوق (تبويبات الفلترة والنشر)
+export const MARKET_CATEGORIES = [
+    { id: "all", name: "الكل", icon: "ri-apps-2-fill" },
+    { id: "produce", name: "خضر وفواكه", icon: "ri-plant-fill" },
+    { id: "fish_meat", name: "أسماك ولحوم", icon: "ri-restaurant-2-fill" },
+    { id: "bakery", name: "مخبوزات وحلويات", icon: "ri-bread-fill" },
+    { id: "dairy_cheese", name: "ألبان وأجبان", icon: "ri-cup-fill" },
+    { id: "crafts_goods", name: "منتجات يدوية", icon: "ri-palette-fill" },
+    { id: "other", name: "أخرى", icon: "ri-shopping-bag-3-fill" }
+];
+
 export const CRAFT_CATEGORIES = [
     { id: "electrician", name: "كهرباء", icon: "⚡" },
     { id: "plumber", name: "سباكة وترصيص", icon: "🚰" },

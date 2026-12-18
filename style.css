@@ -1,4 +1,4 @@
-/* style.css - تخصيصات خفيفة فوق Tailwind CSS + DaisyUI لتطبيق ProxiKiosk v3 */
+/* style.css - تخصيصات خفيفة فوق Tailwind CSS + DaisyUI لتطبيق ProxiKiosk v4 */
 .view-section {
     display: none;
 }
@@ -29,6 +29,37 @@
     background-color: #ffffff !important;
     color: #0f172a !important;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.market-tabs {
+    scrollbar-width: none;
+}
+
+.market-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.cat-tab {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.cat-tab.active {
+    background-color: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
 }
 
 .camera-box {

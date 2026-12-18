@@ -1,4 +1,4 @@
-// app.js - المنسق الرئيسي لتطبيق ProxiKiosk v3
+// app.js - المنسق الرئيسي لتطبيق ProxiKiosk v4
 import { APP_CONFIG } from './config.js';
 import { getCurrentLocation, detectLocationDetails } from './geo.js';
 import { renderMarketOffers, initMarketHandlers } from './market.js';
@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMarketHandlers({
         getCoords: () => currentCoords,
         getMeta: () => currentMeta,
+        onCategoryChange: () => renderMarketOffers(currentCoords, currentMeta),
         onPublished: () => {
             refreshAllViews();
             switchView('view-market');

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ProxiKiosk - سوقك وحرفيوك في 15 كم</title>
 
-    <!-- Tailwind CSS (CDN مجاني للقالب الاحترافي) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -30,25 +29,16 @@
         }
     </script>
 
-    <!-- DaisyUI (قالب ومكونات جاهزة مجانية فوق Tailwind) -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
-
-    <!-- خط Tajawal العربي الاحترافي -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- مكتبة أيقونات Remix Icon المجانية -->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
-
-    <!-- Leaflet CSS للخريطة التفاعلية المجانية -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-slate-100 text-slate-900 font-sans pb-24 min-h-screen">
 
-    <!-- الشريط العلوي الاحترافي (Navbar من DaisyUI) -->
     <header class="sticky top-0 z-[1000] bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
         <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -71,13 +61,11 @@
         </div>
     </header>
 
-    <!-- الحاوية الرئيسية -->
     <main class="max-w-2xl mx-auto px-4 pt-4">
 
         <!-- الشاشة 1: سوق الباعة وأصحاب النصبات (15 كم) -->
         <section id="view-market" class="view-section active" aria-label="سوق الباعة">
-            <!-- بطاقة ترحيبية عصرية -->
-            <div class="rounded-2xl bg-gradient-to-l from-brand-700 to-emerald-700 text-white p-4 mb-4 shadow-md flex items-center justify-between gap-3">
+            <div class="rounded-2xl bg-gradient-to-l from-brand-700 to-emerald-700 text-white p-4 mb-3 shadow-md flex items-center justify-between gap-3">
                 <div>
                     <h2 class="text-base sm:text-lg font-black">عروض الباعة حولك</h2>
                     <p class="text-xs sm:text-sm text-brand-50 opacity-95 mt-0.5">بضائع طازجة وأصحاب نصبات في دائرة 15 كم</p>
@@ -87,6 +75,9 @@
                     اعرض بضاعتك
                 </button>
             </div>
+
+            <!-- تبويبات أصناف البضائع (الكل / خضر وفواكه / أسماك ولحوم / مخبوزات / ألبان / يدوية / أخرى) -->
+            <div id="market-category-tabs" class="market-tabs flex gap-2 overflow-x-auto pb-2 mb-3" role="tablist" aria-label="أصناف البضائع"></div>
 
             <div id="market-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
         </section>
@@ -104,7 +95,6 @@
                 </button>
             </div>
 
-            <!-- تبويبات DaisyUI المدمجة -->
             <div role="tablist" class="tabs tabs-boxed bg-slate-200/80 p-1 rounded-xl mb-4">
                 <button class="sub-tab tab font-bold rounded-lg tab-active" type="button" role="tab" data-sub="requests">
                     <i class="ri-alarm-warning-line ml-1"></i> طلبات إصلاح عاجلة
@@ -162,6 +152,13 @@
                             <img id="offer-preview-img" class="hidden w-full h-full object-cover" alt="معاينة البضاعة">
                             <input type="file" id="offer-image" accept="image/*" capture="environment" required hidden>
                         </label>
+
+                        <div class="form-control">
+                            <label class="label py-1" for="offer-category">
+                                <span class="label-text font-bold text-slate-700">صنف البضاعة</span>
+                            </label>
+                            <select id="offer-category" class="select select-bordered rounded-xl bg-slate-50 font-bold" required></select>
+                        </div>
 
                         <div class="form-control">
                             <label class="label py-1" for="offer-title">
@@ -250,7 +247,6 @@
 
     </main>
 
-    <!-- شريط التنقل السفلي الاحترافي (Bottom Nav) -->
     <nav class="fixed bottom-0 inset-x-0 z-[1000] bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
         <div class="max-w-2xl mx-auto grid grid-cols-3 h-[70px]">
             <button class="nav-item active flex flex-col items-center justify-center gap-0.5 text-slate-500 font-bold text-xs transition" type="button" data-target="view-market">
@@ -268,7 +264,6 @@
         </div>
     </nav>
 
-    <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script type="module" src="app.js"></script>
 </body>

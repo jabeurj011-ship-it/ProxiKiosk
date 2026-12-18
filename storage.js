@@ -58,6 +58,8 @@ export function getActiveOffers() {
     const maxAgeMs = (APP_CONFIG.OFFER_EXPIRY_HOURS || 24) * 60 * 60 * 1000;
     const seed = [{
         id: 'seed-offer-1',
+        categoryId: 'produce',
+        categoryName: 'خضر وفواكه',
         title: 'خضر وفواكه موسمية طازجة',
         price: '3.5',
         currency: 'د.ت',
